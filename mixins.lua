@@ -100,7 +100,8 @@ function ColorToolsColorButtonMixin:OnClick(button, b,c)
 	if button == "LeftButton" then 
 		ColorPickerFrame.Content.ColorPicker:SetColorRGB(unpack(self.color));
 		if ColorPickerFrame.hasOpacity then
-			ColorPickerFrame.Content.ColorPicker:SetColorAlpha(self.color[4])
+			local alpha = tonumber(self.color[4]) or 1
+			ColorPickerFrame.Content.ColorPicker:SetColorAlpha(alpha)
 		end
 	elseif button == "RightButton" then 
 		MenuUtil.CreateContextMenu(self, function(ownerRegion, rootDescription)
